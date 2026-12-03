@@ -6,7 +6,8 @@
 @font-face{font-family:'GS';src:url(fonts/gs.woff) format('woff')}
 :root{--purple:#8A4AA2;--yellow:#F8D547;--red:#D7353A;--cream:#F9F4EA}
 *{box-sizing:border-box;margin:0}
-body{background:#2a1512;font-family:'GS',sans-serif;color:var(--cream);display:flex;flex-direction:column;align-items:center;min-height:100vh}
+html,body{overflow-x:hidden}
+body{background:#2a1512;font-family:'GS',sans-serif;color:var(--cream);display:flex;flex-direction:column;align-items:center}
 #wrap{width:min(100vw,560px);padding:12px}
 #box{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:6px}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1080px;transform-origin:0 0}
@@ -111,4 +112,10 @@ document.getElementById('go').onclick=()=>{
   if(bad.length){msg.textContent='「'+bad.join('、')+'」這個字袖套做不出來，換一個吧';return}
   msg.textContent='';spin(cs);
 };
+// 嵌在官網分頁 iframe 裡：回報高度、「就送這盒」整頁跳商品頁
+if(window.top!==window.self){
+  document.getElementById('buy').target='_top';
+  const rep=()=>parent.postMessage({cdwish:'h',h:Math.ceil(document.documentElement.scrollHeight)},'*');
+  new ResizeObserver(rep).observe(document.body);addEventListener('load',rep);rep();
+}
 </script></body></html>
