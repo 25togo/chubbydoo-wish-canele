@@ -7,9 +7,10 @@
 :root{--purple:#8A4AA2;--yellow:#F8D547;--red:#D7353A;--cream:#F9F4EA}
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:hidden}
-body{background:#F3E9D6;font-family:'GS',sans-serif;color:var(--purple);display:flex;flex-direction:column;align-items:center}
-#wrap{width:min(100vw,560px);padding:12px}
-#box{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:6px;box-shadow:0 4px 14px rgba(120,70,40,.18)}
+body{background:#F3E9D6;font-family:'GS',sans-serif;color:var(--purple);overflow:hidden}
+/* 整個遊戲用 1080 寬設計、依寬度等比縮放 → 高度永遠跟寬度成比例（商品描述 iframe 用 aspect-ratio 就剛好） */
+#app{position:absolute;top:0;width:1080px;transform-origin:0 0}
+#box{position:relative;width:1080px;height:1080px;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1080px;transform-origin:0 0}
 #wins{position:absolute;left:0;top:0;width:1080px;height:1080px;-webkit-mask:url(winmask_sq.png?v=1) 0 0/1080px 1080px;mask:url(winmask_sq.png?v=1) 0 0/1080px 1080px}
 #stage>img{position:absolute;left:0;top:0;width:1080px;height:1080px}
@@ -25,23 +26,24 @@ body{background:#F3E9D6;font-family:'GS',sans-serif;color:var(--purple);display:
 .win .strip .g{color:#E2B35C;-webkit-text-stroke:calc(var(--sw) + 3px) #E2B35C}
 .win .strip .f{color:var(--ink);-webkit-text-stroke:var(--sw) var(--ink)}
 .blur .strip{filter:blur(1.6px)}
-#ui{margin-top:14px;display:flex;flex-direction:column;gap:10px}
-#ui label{font-size:15px;opacity:.85}
-.row{display:flex;gap:8px}
-#t{flex:1;min-width:0;font:900 30px 'GS';letter-spacing:.3em;text-align:center;padding:10px;border-radius:10px;border:3px solid var(--purple);background:#fff;color:var(--red)}
-button{font:900 18px 'GS';border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
-#go{background:var(--yellow);color:var(--red);font-size:22px}
+#ui{padding:30px 36px 36px;display:flex;flex-direction:column;gap:18px}
+#ui label{font-size:34px;opacity:.9}
+.row{display:flex;gap:16px}
+#t{flex:1;min-width:0;font:900 64px 'GS';letter-spacing:.3em;text-align:center;padding:18px;border-radius:22px;border:6px solid var(--purple);background:#fff;color:var(--red)}
+button{font:900 40px 'GS';border:0;border-radius:22px;padding:24px 32px;cursor:pointer}
+#go{background:var(--yellow);color:var(--red);font-size:50px}
 #idea{background:var(--purple);color:var(--cream)}
-#msg{min-height:1.3em;font-size:14px;color:var(--red)}
-#buy{display:none;background:var(--red);color:var(--cream);text-decoration:none;text-align:center;padding:14px;border-radius:10px;font-size:20px}
-</style></head><body><div id="wrap">
+#msg{height:40px;font-size:30px;color:var(--red)}
+#buy{display:block;visibility:hidden;background:var(--red);color:var(--cream);text-decoration:none;text-align:center;padding:24px;border-radius:22px;font-size:46px;line-height:1.25}
+#buy small{display:block;font-size:28px;opacity:.9}
+</style></head><body><div id="app">
 <div id="box"><div id="stage"><img src="bg.jpg?v=1"><div id="zh"></div><div id="wins"></div><img src="rim.png?v=1"><img src="fg.png?v=1"></div></div>
 <div id="ui">
  <label>寫下你的四字吉祥話（可以亂寫，越好笑越好）</label>
  <div class="row"><input id="t" maxlength="8" placeholder="咩力四射" autocomplete="off"><button id="idea">幫我想</button></div>
  <div id="msg"></div>
  <button id="go">轉起來！</button>
- <a id="buy" href="https://www.beafoo.com/products/custom-cloud-mochi-canele-gift-box" target="_blank">就送這盒 ♡<small style="display:block;font-size:13px;opacity:.85">點了會幫你複製吉祥話，下單時貼上</small></a>
+ <a id="buy" href="https://www.beafoo.com/products/custom-cloud-mochi-canele-gift-box" target="_blank">就送這盒 ♡<small>點了會幫你複製吉祥話，下單時貼上</small></a>
 </div></div>
 <script>
 const WIN=[{"k": 0, "x": 154.07142857142856, "y": 590.6205357142858, "w": 175.22321428571428, "h": 155.69196428571428, "cx": 241.98077439410497, "cy": 667.5057128578878, "sleeve": [218, 63, 58], "ang": -23.5, "ink": [227, 76, 79]}, {"k": 1, "x": 419.69642857142856, "y": 472.3169642857143, "w": 173.54910714285714, "h": 150.11160714285714, "cx": 507.24460914905814, "cy": 545.9350142323024, "sleeve": [239, 78, 72], "ang": -25.5, "ink": [240, 91, 84]}, {"k": 2, "x": 461.54910714285717, "y": 775.8883928571429, "w": 181.91964285714286, "h": 164.62053571428572, "cx": 553.7819874386101, "cy": 858.1640294490862, "sleeve": [240, 76, 70], "ang": -26.5, "ink": [244, 86, 92]}, {"k": 3, "x": 734.9866071428571, "y": 659.8169642857142, "w": 176.89732142857144, "h": 159.04017857142858, "cx": 823.6090632740845, "cy": 738.2812426775791, "sleeve": [250, 92, 83], "ang": -26.5, "ink": [253, 101, 92]}], ZH=[[235.375, 90, 152.3125, 168.625], [387.6875, 90, 152.3125, 168.625], [540, 90, 152.3125, 168.625], [692.3125, 90, 152.3125, 168.625]];
@@ -78,7 +80,7 @@ function has(c){cv.font='100px GS, monospace';const a=cv.measureText(c).width;cv
 const ease=t=>1-Math.pow(1-t,3);
 let busy=false;
 function spin(target){
-  busy=true;document.getElementById('buy').style.display='none';
+  busy=true;document.getElementById('buy').style.visibility='hidden';if(PRODUCT)buy.innerHTML='複製我的吉祥話<small>下單時貼到「訂單備註」就好</small>';
   const T0=performance.now(),seqs=[],durs=[];
   target.forEach((c,i)=>{
     const n=14+i*4,mid=Array.from({length:n},()=>POOL[Math.random()*POOL.length|0]);
@@ -98,8 +100,8 @@ function spin(target){
     });
     if(!all)return requestAnimationFrame(f);
     cur=target;busy=false;[1047,1319,1568].forEach((h,j)=>setTimeout(()=>beep(h,.35,.15),j*90));
-    document.getElementById('buy').style.display='block';
-    document.getElementById('buy').onclick=()=>{try{navigator.clipboard.writeText(cur.join(''))}catch(e){}};
+    document.getElementById('buy').style.visibility='visible';
+
   })(T0);
 }
 const msg=document.getElementById('msg'),inp=document.getElementById('t');
@@ -112,6 +114,21 @@ document.getElementById('go').onclick=()=>{
   if(bad.length){msg.textContent='「'+bad.join('、')+'」這個字袖套做不出來，換一個吧';return}
   msg.textContent='';spin(cs);
 };
+
+// 複製吉祥話（iframe 裡 clipboard API 可能被擋 → 退回 execCommand）
+function copyWords(){const t=cur.join('');
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};
+  try{navigator.clipboard.writeText(t).catch(fb)}catch(e){fb()}}
+const PRODUCT=new URLSearchParams(location.search).get('from')==='product';
+const buy=document.getElementById('buy');
+if(PRODUCT){buy.removeAttribute('href');buy.removeAttribute('target');buy.style.cursor='pointer';
+  buy.innerHTML='複製我的吉祥話<small>下單時貼到「訂單備註」就好</small>';
+  buy.onclick=()=>{copyWords();buy.innerHTML='已複製 ✓<small>下單時貼到「訂單備註」就好</small>'};}
+else buy.onclick=copyWords;
+const app=document.getElementById('app');
+function fitApp(){const W=document.documentElement.clientWidth,w=PRODUCT?W:Math.min(W,560),k=w/1080;
+  app.style.transform=`scale(${k})`;app.style.left=((W-w)/2)+'px';document.body.style.height=Math.ceil(app.offsetHeight*k)+'px'}
+addEventListener('resize',fitApp);fitApp();document.fonts&&document.fonts.ready.then(fitApp);
 // 嵌在官網分頁 iframe 裡：回報高度、「就送這盒」整頁跳商品頁
 if(window.top!==window.self){
   document.getElementById('buy').target='_top';
