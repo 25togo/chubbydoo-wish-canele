@@ -80,7 +80,7 @@ function has(c){cv.font='100px GS, monospace';const a=cv.measureText(c).width;cv
 const ease=t=>1-Math.pow(1-t,3);
 let busy=false;
 function spin(target){
-  busy=true;document.getElementById('buy').style.visibility='hidden';if(PRODUCT)buy.innerHTML='複製我的吉祥話<small>下單時貼到「訂單備註」就好</small>';
+  busy=true;document.getElementById('buy').style.visibility='hidden';if(PRODUCT)buy.innerHTML='複製訂單備註<small>下單時貼到「訂單備註」就好</small>';
   const T0=performance.now(),seqs=[],durs=[];
   target.forEach((c,i)=>{
     const n=14+i*4,mid=Array.from({length:n},()=>POOL[Math.random()*POOL.length|0]);
@@ -116,14 +116,14 @@ document.getElementById('go').onclick=()=>{
 };
 
 // 複製吉祥話（iframe 裡 clipboard API 可能被擋 → 退回 execCommand）
-function copyWords(){const t=cur.join('');
+function copyWords(){const t='吉祥話：'+cur.join('');
   const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};
   try{navigator.clipboard.writeText(t).catch(fb)}catch(e){fb()}}
 const PRODUCT=new URLSearchParams(location.search).get('from')==='product';
 const buy=document.getElementById('buy');
 if(PRODUCT){buy.removeAttribute('href');buy.removeAttribute('target');buy.style.cursor='pointer';
-  buy.innerHTML='複製我的吉祥話<small>下單時貼到「訂單備註」就好</small>';
-  buy.onclick=()=>{copyWords();buy.innerHTML='已複製 ✓<small>下單時貼到「訂單備註」就好</small>'};}
+  buy.innerHTML='複製訂單備註<small>下單時貼到「訂單備註」就好</small>';
+  buy.onclick=()=>{copyWords();buy.innerHTML='已複製「吉祥話：'+cur.join('')+'」✓<small>下單時貼到「訂單備註」就好</small>'};}
 else buy.onclick=copyWords;
 const app=document.getElementById('app');
 function fitApp(){const W=document.documentElement.clientWidth,w=PRODUCT?W:Math.min(W,560),k=w/1080;
