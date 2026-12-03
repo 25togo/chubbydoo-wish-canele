@@ -7,9 +7,9 @@
 :root{--purple:#8A4AA2;--yellow:#F8D547;--red:#D7353A;--cream:#F9F4EA}
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:hidden}
-body{background:#2a1512;font-family:'GS',sans-serif;color:var(--cream);display:flex;flex-direction:column;align-items:center}
+body{background:#F3E9D6;font-family:'GS',sans-serif;color:var(--purple);display:flex;flex-direction:column;align-items:center}
 #wrap{width:min(100vw,560px);padding:12px}
-#box{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:6px}
+#box{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:6px;box-shadow:0 4px 14px rgba(120,70,40,.18)}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1080px;transform-origin:0 0}
 #wins{position:absolute;left:0;top:0;width:1080px;height:1080px;-webkit-mask:url(winmask_sq.png?v=1) 0 0/1080px 1080px;mask:url(winmask_sq.png?v=1) 0 0/1080px 1080px}
 #stage>img{position:absolute;left:0;top:0;width:1080px;height:1080px}
@@ -28,11 +28,11 @@ body{background:#2a1512;font-family:'GS',sans-serif;color:var(--cream);display:f
 #ui{margin-top:14px;display:flex;flex-direction:column;gap:10px}
 #ui label{font-size:15px;opacity:.85}
 .row{display:flex;gap:8px}
-#t{flex:1;min-width:0;font:900 30px 'GS';letter-spacing:.3em;text-align:center;padding:10px;border-radius:10px;border:3px solid var(--yellow);background:var(--cream);color:var(--red)}
+#t{flex:1;min-width:0;font:900 30px 'GS';letter-spacing:.3em;text-align:center;padding:10px;border-radius:10px;border:3px solid var(--purple);background:#fff;color:var(--red)}
 button{font:900 18px 'GS';border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
 #go{background:var(--yellow);color:var(--red);font-size:22px}
 #idea{background:var(--purple);color:var(--cream)}
-#msg{min-height:1.3em;font-size:14px;color:var(--yellow)}
+#msg{min-height:1.3em;font-size:14px;color:var(--red)}
 #buy{display:none;background:var(--red);color:var(--cream);text-decoration:none;text-align:center;padding:14px;border-radius:10px;font-size:20px}
 </style></head><body><div id="wrap">
 <div id="box"><div id="stage"><img src="bg.jpg?v=1"><div id="zh"></div><div id="wins"></div><img src="rim.png?v=1"><img src="fg.png?v=1"></div></div>
