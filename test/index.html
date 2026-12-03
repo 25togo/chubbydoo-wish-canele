@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>寫你的吉祥話｜雲朵奶糕可麗露禮盒</title>
+<style>
+@font-face{font-family:'CSong';src:url(fonts/cs.woff) format('woff')}
+@font-face{font-family:'GS';src:url(fonts/gs.woff) format('woff')}
+:root{--purple:#8A4AA2;--yellow:#F8D547;--red:#D7353A;--cream:#F9F4EA}
+*{box-sizing:border-box;margin:0}
+body{background:#2a1512;font-family:'GS',sans-serif;color:var(--cream);display:flex;flex-direction:column;align-items:center;min-height:100vh}
+#wrap{width:min(100vw,560px);padding:12px}
+#box{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:6px}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1080px;transform-origin:0 0}
+#wins{position:absolute;left:0;top:0;width:1080px;height:1080px;-webkit-mask:url(winmask_sq.png?v=1) 0 0/1080px 1080px;mask:url(winmask_sq.png?v=1) 0 0/1080px 1080px}
+#stage>img{position:absolute;left:0;top:0;width:1080px;height:1080px}
+.reel{position:absolute;overflow:hidden}
+.strip{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.strip div{display:flex;align-items:center;justify-content:center}
+.zh .strip div{font:900 136px/1 'CSong';color:var(--yellow);text-shadow:8.0px 0.0px 0 #8A4AA2,7.8px 1.6px 0 #8A4AA2,7.4px 3.1px 0 #8A4AA2,6.7px 4.4px 0 #8A4AA2,5.7px 5.7px 0 #8A4AA2,4.4px 6.7px 0 #8A4AA2,3.1px 7.4px 0 #8A4AA2,1.6px 7.8px 0 #8A4AA2,0.0px 8.0px 0 #8A4AA2,-1.6px 7.8px 0 #8A4AA2,-3.1px 7.4px 0 #8A4AA2,-4.4px 6.7px 0 #8A4AA2,-5.7px 5.7px 0 #8A4AA2,-6.7px 4.4px 0 #8A4AA2,-7.4px 3.1px 0 #8A4AA2,-7.8px 1.6px 0 #8A4AA2,-8.0px 0.0px 0 #8A4AA2,-7.8px -1.6px 0 #8A4AA2,-7.4px -3.1px 0 #8A4AA2,-6.7px -4.4px 0 #8A4AA2,-5.7px -5.7px 0 #8A4AA2,-4.4px -6.7px 0 #8A4AA2,-3.1px -7.4px 0 #8A4AA2,-1.6px -7.8px 0 #8A4AA2,-0.0px -8.0px 0 #8A4AA2,1.6px -7.8px 0 #8A4AA2,3.1px -7.4px 0 #8A4AA2,4.4px -6.7px 0 #8A4AA2,5.7px -5.7px 0 #8A4AA2,6.7px -4.4px 0 #8A4AA2,7.4px -3.1px 0 #8A4AA2,7.8px -1.6px 0 #8A4AA2,5.0px 0.0px 0 #8A4AA2,4.8px 1.5px 0 #8A4AA2,4.0px 2.9px 0 #8A4AA2,2.9px 4.0px 0 #8A4AA2,1.5px 4.8px 0 #8A4AA2,0.0px 5.0px 0 #8A4AA2,-1.5px 4.8px 0 #8A4AA2,-2.9px 4.0px 0 #8A4AA2,-4.0px 2.9px 0 #8A4AA2,-4.8px 1.5px 0 #8A4AA2,-5.0px 0.0px 0 #8A4AA2,-4.8px -1.5px 0 #8A4AA2,-4.0px -2.9px 0 #8A4AA2,-2.9px -4.0px 0 #8A4AA2,-1.5px -4.8px 0 #8A4AA2,-0.0px -5.0px 0 #8A4AA2,1.5px -4.8px 0 #8A4AA2,2.9px -4.0px 0 #8A4AA2,4.0px -2.9px 0 #8A4AA2,4.8px -1.5px 0 #8A4AA2,16.0px 8.0px 0 #E23B3B,15.8px 9.6px 0 #E23B3B,15.4px 11.1px 0 #E23B3B,14.7px 12.4px 0 #E23B3B,13.7px 13.7px 0 #E23B3B,12.4px 14.7px 0 #E23B3B,11.1px 15.4px 0 #E23B3B,9.6px 15.8px 0 #E23B3B,8.0px 16.0px 0 #E23B3B,6.4px 15.8px 0 #E23B3B,4.9px 15.4px 0 #E23B3B,3.6px 14.7px 0 #E23B3B,2.3px 13.7px 0 #E23B3B,1.3px 12.4px 0 #E23B3B,0.6px 11.1px 0 #E23B3B,0.2px 9.6px 0 #E23B3B,0.0px 8.0px 0 #E23B3B,0.2px 6.4px 0 #E23B3B,0.6px 4.9px 0 #E23B3B,1.3px 3.6px 0 #E23B3B,2.3px 2.3px 0 #E23B3B,3.6px 1.3px 0 #E23B3B,4.9px 0.6px 0 #E23B3B,6.4px 0.2px 0 #E23B3B,8.0px 0.0px 0 #E23B3B,9.6px 0.2px 0 #E23B3B,11.1px 0.6px 0 #E23B3B,12.4px 1.3px 0 #E23B3B,13.7px 2.3px 0 #E23B3B,14.7px 3.6px 0 #E23B3B,15.4px 4.9px 0 #E23B3B,15.8px 6.4px 0 #E23B3B,12.0px 8.0px 0 #E23B3B,11.7px 9.5px 0 #E23B3B,10.8px 10.8px 0 #E23B3B,9.5px 11.7px 0 #E23B3B,8.0px 12.0px 0 #E23B3B,6.5px 11.7px 0 #E23B3B,5.2px 10.8px 0 #E23B3B,4.3px 9.5px 0 #E23B3B,4.0px 8.0px 0 #E23B3B,4.3px 6.5px 0 #E23B3B,5.2px 5.2px 0 #E23B3B,6.5px 4.3px 0 #E23B3B,8.0px 4.0px 0 #E23B3B,9.5px 4.3px 0 #E23B3B,10.8px 5.2px 0 #E23B3B,11.7px 6.5px 0 #E23B3B,8px 8px 0 #E23B3B}
+.win{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.win .rot{position:absolute;left:50%;top:50%;width:0;height:0}
+.win .reel{left:-120px;width:240px}
+.win .strip div{position:relative;font-family:'GS';font-weight:900}
+.win .strip span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.win .strip .g{color:#E2B35C;-webkit-text-stroke:calc(var(--sw) + 3px) #E2B35C}
+.win .strip .f{color:var(--ink);-webkit-text-stroke:var(--sw) var(--ink)}
+.blur .strip{filter:blur(1.6px)}
+#ui{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+#ui label{font-size:15px;opacity:.85}
+.row{display:flex;gap:8px}
+#t{flex:1;min-width:0;font:900 30px 'GS';letter-spacing:.3em;text-align:center;padding:10px;border-radius:10px;border:3px solid var(--yellow);background:var(--cream);color:var(--red)}
+button{font:900 18px 'GS';border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
+#go{background:var(--yellow);color:var(--red);font-size:22px}
+#idea{background:var(--purple);color:var(--cream)}
+#msg{min-height:1.3em;font-size:14px;color:var(--yellow)}
+#buy{display:none;background:var(--red);color:var(--cream);text-decoration:none;text-align:center;padding:14px;border-radius:10px;font-size:20px}
+</style></head><body><div id="wrap">
+<div id="box"><div id="stage"><img src="bg.jpg?v=1"><div id="zh"></div><div id="wins"></div><img src="rim.png?v=1"><img src="fg.png?v=1"></div></div>
+<div id="ui">
+ <label>寫下你的四字吉祥話（可以亂寫，越好笑越好）</label>
+ <div class="row"><input id="t" maxlength="8" placeholder="咩力四射" autocomplete="off"><button id="idea">幫我想</button></div>
+ <div id="msg"></div>
+ <button id="go">轉起來！</button>
+ <a id="buy" href="https://www.beafoo.com/products/custom-cloud-mochi-canele-gift-box" target="_blank">就送這盒 ♡<small style="display:block;font-size:13px;opacity:.85">點了會幫你複製吉祥話，下單時貼上</small></a>
+</div></div>
+<script>
+const WIN=[{"k": 0, "x": 154.07142857142856, "y": 590.6205357142858, "w": 175.22321428571428, "h": 155.69196428571428, "cx": 241.98077439410497, "cy": 667.5057128578878, "sleeve": [218, 63, 58], "ang": -23.5, "ink": [227, 76, 79]}, {"k": 1, "x": 419.69642857142856, "y": 472.3169642857143, "w": 173.54910714285714, "h": 150.11160714285714, "cx": 507.24460914905814, "cy": 545.9350142323024, "sleeve": [239, 78, 72], "ang": -25.5, "ink": [240, 91, 84]}, {"k": 2, "x": 461.54910714285717, "y": 775.8883928571429, "w": 181.91964285714286, "h": 164.62053571428572, "cx": 553.7819874386101, "cy": 858.1640294490862, "sleeve": [240, 76, 70], "ang": -26.5, "ink": [244, 86, 92]}, {"k": 3, "x": 734.9866071428571, "y": 659.8169642857142, "w": 176.89732142857144, "h": 159.04017857142858, "cx": 823.6090632740845, "cy": 738.2812426775791, "sleeve": [250, 92, 83], "ang": -26.5, "ink": [253, 101, 92]}], ZH=[[235.375, 90, 152.3125, 168.625], [387.6875, 90, 152.3125, 168.625], [540, 90, 152.3125, 168.625], [692.3125, 90, 152.3125, 168.625]];
+const POOL='福祿壽喜財發旺富貴春安康樂順吉利金錢好運滿興隆甜爆漲';
+const IDEAS=['招財進寶','年年有餘','錢錢錢錢','咩力四射','漲停發財','財富自由','吃飽睡飽','一夜暴富','準時下班','天天放假','越吃越瘦','心想事成','萬事如意','早點脫單','發發發發','紅包很厚','老闆加薪','不想上班'];
+const st=document.getElementById('stage'),box=document.getElementById('box');
+function fit(){st.style.transform=`scale(${box.clientWidth/1080})`}addEventListener('resize',fit);fit();
+let cur=[...'咩力四射'];
+const reels=[]; // [{titleStrip,titleH,winStrip,winH}]
+ZH.forEach(([x,y,w,h],i)=>{
+  const r=document.createElement('div');r.className='reel zh';Object.assign(r.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  r.innerHTML='<div class="strip"></div>';document.getElementById('zh').appendChild(r);
+  reels[i]={tr:r,ts:r.firstChild,th:h};
+});
+WIN.forEach((d,i)=>{
+  const w=document.createElement('div');w.className='win';
+  Object.assign(w.style,{left:d.x+'px',top:d.y+'px',width:d.w+'px',height:d.h+'px'});
+  const fs=Math.round(d.h*0.88), ch=Math.round(fs*1.12);
+  w.style.setProperty('--ink',`rgb(${d.ink})`);w.style.setProperty('--sw',Math.max(1,Math.round(fs*0.008))+'px');
+  w.innerHTML=`<div class="rot"><div class="reel" style="top:${-ch/2}px;height:${ch}px"><div class="strip"></div></div></div>`;
+  // 窗中心不一定是 bbox 中心 → 依質心對齊
+  const rot=w.firstChild;rot.style.transform=`rotate(${d.ang}deg)`;rot.style.left=(d.cx-d.x)+'px';rot.style.top=(d.cy-d.y)+'px';
+  document.getElementById('wins').appendChild(w);
+  Object.assign(reels[i],{wr:rot.firstChild,ws:rot.firstChild.firstChild,wh:ch,fs,col:`rgb(${d.sleeve})`});
+});
+function fill(strip,chars,h,isWin,R){strip.innerHTML=chars.map(c=>`<div style="height:${h}px;${isWin?`font-size:${R.fs}px`:''}">${isWin?`<span class=g>${c}</span><span class=f>${c}</span>`:c}</div>`).join('')}
+cur.forEach((c,i)=>{const R=reels[i];fill(R.ts,[c],R.th,0);fill(R.ws,[c],R.wh,1,R)});
+// 音效
+let AC;function ac(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC}
+function beep(f,d,v,type){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
+// 字型有沒有這個字
+const cv=document.createElement('canvas').getContext('2d');
+function has(c){cv.font='100px GS, monospace';const a=cv.measureText(c).width;cv.font='100px GS, serif';return a===cv.measureText(c).width}
+const ease=t=>1-Math.pow(1-t,3);
+let busy=false;
+function spin(target){
+  busy=true;document.getElementById('buy').style.display='none';
+  const T0=performance.now(),seqs=[],durs=[];
+  target.forEach((c,i)=>{
+    const n=14+i*4,mid=Array.from({length:n},()=>POOL[Math.random()*POOL.length|0]);
+    seqs[i]=[cur[i],...mid,c];durs[i]=1300+i*450;
+    const R=reels[i];fill(R.ts,seqs[i],R.th,0);fill(R.ws,seqs[i],R.wh,1,R);
+  });
+  const last=seqs.map(()=>0),done=seqs.map(()=>false);
+  (function f(now){
+    let all=true;
+    seqs.forEach((s,i)=>{
+      const R=reels[i],t=Math.min((now-T0)/durs[i],1),p=ease(t)*(s.length-1);
+      R.ts.style.transform=`translateY(${-p*R.th}px)`;R.ws.style.transform=`translateY(${-p*R.wh}px)`;
+      const fast=t<.8;R.tr.classList.toggle('blur',fast);R.wr.classList.toggle('blur',fast);
+      if(Math.floor(p)!==last[i]){last[i]=Math.floor(p);beep(1400+i*90,.03,.05,'square')}
+      if(t>=1&&!done[i]){done[i]=true;beep(880+i*110,.25,.18);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
+      if(t<1)all=false;
+    });
+    if(!all)return requestAnimationFrame(f);
+    cur=target;busy=false;[1047,1319,1568].forEach((h,j)=>setTimeout(()=>beep(h,.35,.15),j*90));
+    document.getElementById('buy').style.display='block';
+    document.getElementById('buy').onclick=()=>{try{navigator.clipboard.writeText(cur.join(''))}catch(e){}};
+  })(T0);
+}
+const msg=document.getElementById('msg'),inp=document.getElementById('t');
+document.getElementById('idea').onclick=()=>{let s;do{s=IDEAS[Math.random()*IDEAS.length|0]}while(s===cur.join(''));inp.value=s};
+document.getElementById('go').onclick=()=>{
+  if(busy)return;ac();
+  const cs=[...inp.value.replace(/\s/g,'')].filter(c=>/\p{Script=Han}/u.test(c));
+  if(cs.length!==4){msg.textContent='要剛好四個中文字喔（目前 '+cs.length+' 個）';return}
+  const bad=cs.filter(c=>!has(c));
+  if(bad.length){msg.textContent='「'+bad.join('、')+'」這個字袖套做不出來，換一個吧';return}
+  msg.textContent='';spin(cs);
+};
+</script></body></html>
